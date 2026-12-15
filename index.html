@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITCC Shift Attendance - BPJS Ketenagakerjaan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-bar">
+        <div class="logo-box">
+          <img src="logo-cni.png" alt="PT. Cyber Network Indonesia">
+        </div>
+        <div class="logo-divider"></div>
+        <div class="logo-box">
+          <img src="logo-bpjstk.png" alt="BPJS Ketenagakerjaan">
+        </div>
+      </div>
+      <h1>ITCC Shift Attendance</h1>
+      <p id="liveClock" class="clock">Memuat waktu...</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('absen', this)">📸 Absensi</button>
+      <button class="tab-btn" onclick="switchTab('rekap', this)">📊 Log & Download</button>
+    </div>
+
+    <!-- TAB 1: ABSENSI -->
+    <section id="tab-absen" class="card">
+      <div class="form-group">
+        <label for="selectNama">Pilih Personil</label>
+        <select id="selectNama" onchange="onSelectPersonil()">
+          <option value="">-- Memuat daftar tim... --</option>
+        </select>
+      </div>
+
+      <!-- Info Jadwal Aktif -->
+      <div id="scheduleBox" class="schedule-box hidden">
+        <div class="badge-row">
+          <span id="badgePosisi" class="badge">POSISI</span>
+          <span id="badgeShift" class="badge shift-badge">SHIFT</span>
+        </div>
+        <p id="scheduleDetail" class="detail-text"></p>
+        
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="selectTipe">Jenis Absensi</label>
+          <select id="selectTipe">
+            <option value="MASUK">Absen MASUK</option>
+            <option value="PULANG">Absen PULANG</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Kamera & Preview -->
+      <div class="camera-wrapper">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" class="hidden"></canvas>
+      </div>
+
+      <button id="btnSubmit" class="btn-primary" onclick="captureAndSubmit()" disabled>
+        Ambil Foto & Kirim Absen
+      </button>
+
+      <!-- Notifikasi Hasil & Jadwal Besok -->
+      <div id="notifResult" class="notif-box hidden"></div>
+    </section>
+
+    <!-- TAB 2: REKAP & DOWNLOAD LOG -->
+    <section id="tab-rekap" class="card hidden">
+      <div class="form-group">
+        <label for="rekapNama">Pilih Personil</label>
+        <select id="rekapNama"></select>
+      </div>
+      <div class="form-group">
+        <label for="rekapBulan">Pilih Bulan</label>
+        <input type="month" id="rekapBulan">
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="loadPersonalLogs()">Tampilkan Log</button>
+        <button class="btn-success" id="btnDownloadCsv" onclick="downloadCSV()" disabled>⬇ Download CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="logTable">
+          <thead>
+            <tr>
+              <th>Tgl Kerja</th>
+              <th>Shift</th>
+              <th>Tipe</th>
+              <th>Waktu</th>
+              <th>Status</th>
+              <th>Foto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="6" style="text-align:center;">Pilih nama & klik Tampilkan Log</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
